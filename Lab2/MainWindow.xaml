@@ -1,0 +1,50 @@
+﻿<Window x:Class="Lab2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Лабораторная работа 1, часть 2 — Вариант 6"
+        Height="480" Width="560">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Выбор фигуры через RadioButton -->
+        <GroupBox Header="Выберите фигуру" Grid.Row="0" Padding="5">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="RbCube" Content="Куб" GroupName="figure"
+                             IsChecked="True" Margin="0,0,20,0" Checked="Figure_Checked"/>
+                <RadioButton x:Name="RbCylinder" Content="Цилиндр" GroupName="figure"
+                             Margin="0,0,20,0" Checked="Figure_Checked"/>
+                <RadioButton x:Name="RbTetra" Content="Тетраэдр" GroupName="figure"
+                             Checked="Figure_Checked"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Подсказка: какие параметры нужны выбранной фигуре -->
+        <TextBlock x:Name="HintText" Grid.Row="1" Margin="0,10,0,5"
+                   Text="Куб: введите длину ребра"/>
+
+        <!-- Параметры фигуры -->
+        <StackPanel Grid.Row="2">
+            <TextBlock x:Name="Param1Label" Text="Ребро:"/>
+            <TextBox x:Name="Param1Box" PreviewTextInput="Number_PreviewTextInput"/>
+            <TextBlock x:Name="Param2Label" Text="Высота:" Visibility="Collapsed"/>
+            <TextBox x:Name="Param2Box" PreviewTextInput="Number_PreviewTextInput"
+                     Visibility="Collapsed"/>
+        </StackPanel>
+
+        <!-- Кнопка расчёта -->
+        <Button x:Name="ComputeButton" Grid.Row="3" Content="Вычислить"
+                Height="30" Margin="0,10,0,0" Click="Compute_Click"/>
+
+        <!-- Поле вывода результатов -->
+        <TextBox x:Name="OutputBox" Grid.Row="4" Margin="0,10,0,0"
+                 IsReadOnly="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 AcceptsReturn="True" FontFamily="Consolas"/>
+    </Grid>
+</Window>
